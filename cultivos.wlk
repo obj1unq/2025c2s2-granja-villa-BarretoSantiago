@@ -2,7 +2,7 @@ import wollok.game.*
 import personaje.*
 
 class Maiz {
-	var property position = game.at(1,1)
+	var property position = personaje.position()
 	var property image = "corn_baby.png"
 	var property aptoCosecha = false
 	method crecer(){
@@ -11,7 +11,7 @@ class Maiz {
 	}
 }
 class Tomaco{
-	var property position = game.at(2,1)
+	var property position = personaje.position()
 	var property image = "tomaco_baby.png"
 	var property aptoCosecha = false
 	method crecer(){
@@ -21,18 +21,24 @@ class Tomaco{
 }
 
 class Trigo{
-	var property position = game.at(3,1)
+	var property position = personaje.position()
 	var property image = "wheat_0.png"
 	var property aptoCosecha = false
 	var evolucion = 0
 	method crecer(){
 		image = "wheat_"+evolucion.toString()+".png"
 		evolucion += 1
+		self.reiniciarCiclo()
+		self.verificarMadurez()
+	}
+	method reiniciarCiclo(){
 		if(evolucion == 4){
 			evolucion = 0
 		}
-		if (evolucion >= 2){
+	}
+	method verificarMadurez(){
+		if(evolucion>=2){
 			aptoCosecha = true
 		}
 	}
-} 
+}  
