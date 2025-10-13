@@ -16,7 +16,7 @@ object personaje {
 	}
 	method obtenerPlantaActual(){
 		if (self.hayPlanta()){
-			return game.colliders(self).get(0)
+			return game.uniqueCollider(self)
 		} else return null
 	}
 	method plantarTomaco(){
@@ -41,4 +41,15 @@ object personaje {
 			game.say(self, "ya hay una planta")
 		}
 	}
+	method cosechar(){
+		if(self.hayPlanta() && self.plantaEstaLista()){
+			game.removeVisual(self.obtenerPlantaActual())
+		} else {
+			game.say(self, "no hay planta o no está lista")
+		}
+	}
+	method plantaEstaLista(){
+		return self.obtenerPlantaActual().aptoCosecha()
+	}
 }
+ 
