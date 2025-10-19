@@ -110,3 +110,4 @@ Hacer que  solamente se pueda vender si e personaje está en un mercado, y adem�
 
 ## TESTEO DE JUEGOS
 Aclaración: Al no poder testearse los onTick, onPressDo etc. se simula testeando el modelo, o sea, las ordenes que se usan en dichos bloques de código.
+
